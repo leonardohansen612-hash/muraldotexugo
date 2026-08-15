@@ -1,4 +1,1 @@
-Mural do Texugo V3
-- Texugo fotógrafo no telão
-- Logo oficial Tex Pub na tela AO VIVO
-- Firebase/Firestore mantido da V2
+Mural do Texugo V4
