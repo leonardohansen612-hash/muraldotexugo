@@ -1,4 +1,1 @@
-Mural do Texugo v6
-- Publicações automáticas, sem fila de aprovação
-- Fotos inteiras no telão (sem corte) com fundo desfocado
-- Destaque de nova publicação também sem corte
+Mural do Texugo v7

@@ -52,3 +52,8 @@ A V5 ainda usa PIN no front-end e regras abertas de teste. Próxima etapa recome
 
 ## V5 — carrossel em tela cheia
 O telão agora exibe uma publicação por vez, preenchendo toda a área do mural. As publicações aprovadas rodam em loop automático a cada 8 segundos. Novas aprovações mantêm o flash/animação de destaque e entram imediatamente no loop.
+
+
+## v7
+- QR Code do telão ampliado para facilitar leitura à distância.
+- Tela inicial agora usa o Texugo fotógrafo.
