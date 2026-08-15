@@ -1,35 +1,44 @@
-# Mural do Texugo — v1
+# Mural do Texugo — v2 Firebase
 
-Primeira versão funcional para GitHub + Vercel.
+Versão pronta para GitHub + Vercel, conectada ao projeto Firebase `mural-do-texugo`.
 
-## Rotas
-- `/` — landing
-- `/post/` — página do QR / envio de foto e mensagem
-- `/wall/` — telão
-- `/admin/` — moderação (PIN padrão `1700`)
+## O que mudou na V2
+- Firestore substituiu o Supabase.
+- Celular, admin e telão sincronizam em tempo real.
+- `/post/` cria publicação `pending`.
+- `/admin/` aprova, rejeita e exclui.
+- `/wall/` mostra somente publicações `approved`.
+- Quando uma nova publicação aprovada entra, o Texugo troca para a pose de pulo e aparece um pequeno efeito de confete.
+- PIN do admin: `1700`.
 
-## Teste rápido sem Supabase
-Suba o projeto no Vercel e ele funciona em **modo demo local** no mesmo navegador. Isso serve para validar layout e fluxo, mas os dados não sincronizam entre celular/TV.
+## Fotos nesta V2
+Ainda não usamos Firebase Storage para evitar exigir plano com faturamento. A foto é redimensionada/comprimida no navegador e salva como JPEG em Data URL dentro do próprio documento do Firestore.
 
-## Para funcionar entre celular + TV + admin
-1. Crie um projeto no Supabase.
-2. Abra o SQL Editor e rode `supabase/schema.sql`.
-3. Em **Project Settings → API**, copie `Project URL` e `anon public key`.
-4. Abra `config.js` e preencha:
+Isso é ótimo para validar o funcionamento, mas é uma solução de TESTE. Para uso contínuo no pub, vamos migrar as imagens para um storage gratuito/externo e deixar no Firestore apenas a URL.
 
-```js
-window.MURAL_CONFIG = {
-  SUPABASE_URL: 'SUA_URL',
-  SUPABASE_ANON_KEY: 'SUA_ANON_KEY',
-  ADMIN_PIN: '1700',
-  HASHTAG: '#MuralDoTexugo'
-};
-```
+## Como subir
+1. Descompacte o ZIP.
+2. Suba o conteúdo da pasta `mural-do-texugo-v2` para o repositório do GitHub.
+3. Aguarde o deploy automático do Vercel.
+4. Abra `/post/`, `/admin/` e `/wall/` em aparelhos diferentes.
 
-5. Commit/push no GitHub. O Vercel redeploya automaticamente.
+## Teste recomendado
+1. Abra `/wall/` no notebook/TV.
+2. Abra `/admin/` e entre com PIN `1700`.
+3. Abra `/post/` no celular e envie uma mensagem ou uma foto.
+4. A publicação deve surgir imediatamente no admin como `pending`.
+5. Clique em **Aprovar**.
+6. Ela deve aparecer no telão e o Texugo deve comemorar.
 
-## Observação de segurança
-A v1 prioriza velocidade de teste. O SQL deixa update/delete acessíveis via chave anon para o painel funcionar sem autenticação. Antes de colocar em uso público definitivo, migre as ações de moderação para autenticação Supabase ou uma Edge Function protegida.
+## Firestore
+A configuração do app Web que você criou no Firebase já está preenchida em `/config.js`.
 
-## Instagram
-Ainda não está integrado nesta v1. A arquitetura já separa o `source` de cada publicação para adicionarmos depois `instagram` sem mudar o wall.
+Você deixou o Firestore em modo de teste. Isso permite a V2 funcionar agora. Não deixe essas regras abertas para uso público definitivo. O arquivo `firebase/firestore.rules` está incluído apenas como referência; o Vercel NÃO publica regras do Firestore.
+
+## Importante antes de abrir ao público
+A V2 ainda usa PIN no front-end e regras abertas de teste. Próxima etapa recomendada:
+- autenticação real no admin;
+- regras do Firestore seguras;
+- storage externo para fotos;
+- limite/antispam;
+- integração Instagram como fonte adicional.
