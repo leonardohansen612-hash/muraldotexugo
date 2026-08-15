@@ -61,7 +61,7 @@ const MuralStore = {
       name: (post.name || 'Anônimo').slice(0, 40),
       message: (post.message || '').slice(0, 180),
       image_url: post.image_url || '',
-      status: 'pending',
+      status: 'approved',
       source: 'qr',
       created_at: Date.now()
     };
