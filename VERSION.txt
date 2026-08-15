@@ -1,3 +1,4 @@
-Mural do Texugo v2.0.0
-Backend: Firebase Cloud Firestore
-Storage de fotos: Data URL comprimida no Firestore (teste)
+Mural do Texugo V3
+- Texugo fotógrafo no telão
+- Logo oficial Tex Pub na tela AO VIVO
+- Firebase/Firestore mantido da V2
