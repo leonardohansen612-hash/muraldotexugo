@@ -9,7 +9,7 @@ if (!cfg.FIREBASE_CONFIG?.projectId) throw new Error('Firebase não configurado 
 
 const app = initializeApp(cfg.FIREBASE_CONFIG);
 const db = getFirestore(app);
-const postsRef = collection(db, 'posts');
+const postsRef = collection(db, cfg.POSTS_COLLECTION || 'posts');
 
 const mapDoc = snap => ({ id: snap.id, ...snap.data() });
 
@@ -69,10 +69,10 @@ const MuralStore = {
     return { id: ref.id, ...row };
   },
   async setStatus(id, status) {
-    await updateDoc(doc(db, 'posts', id), { status, moderated_at: Date.now() });
+    await updateDoc(doc(postsRef, id), { status, moderated_at: Date.now() });
   },
   async remove(id) {
-    await deleteDoc(doc(db, 'posts', id));
+    await deleteDoc(doc(postsRef, id));
   },
   async uploadImage(file) {
     return compressImage(file);
